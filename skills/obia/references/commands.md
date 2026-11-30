@@ -15,7 +15,9 @@ python3 scripts/obia.py check --vault '/path/to/vault' --project my-app
 
 `save --input -` accepts JSON stdin. Use input files or structured arguments;
 never interpolate task text into shell commands. See [the format](memory-format.md)
-for checkpoint fields.
+for checkpoint fields. Optional `sections` adds complete custom Markdown bodies
+to the same initial save; no follow-up patch is needed merely to add those
+sections. Duplicate JSON properties are rejected rather than silently replaced.
 
 ## Update
 

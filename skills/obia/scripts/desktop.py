@@ -117,7 +117,7 @@ def main(argv=None):
             if len(raw.encode('utf-8')) > obia.MAX_BYTES:
                 raise DesktopError('Input is too large.')
             result = checkpoint(config, args.session, args.path, args.task,
-                                json.loads(raw), args.expect_sha)
+                                obia.load_payload(raw), args.expect_sha)
         print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
         return 0
     except (obia.ObiaError, OSError, ValueError, TypeError, KeyError) as error:

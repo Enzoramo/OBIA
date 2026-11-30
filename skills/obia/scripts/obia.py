@@ -28,6 +28,9 @@ except ImportError:
 
 VERSION = "0.2.0"
 META_FIELDS = {"obia", "project", "task_id", "title", "status", "updated", "summary"}
+CREATION_RESERVED_SECTIONS = {name.casefold() for name in (
+    "Resume", "Constraints", "Facts", "Decisions", "Hypotheses", "Artifacts",
+    "Corrections", "Related notes", "Sources")}
 MAX_BYTES = 131072
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 SOURCE_ID = re.compile(r"S[1-9][0-9]*\Z")
@@ -161,6 +164,18 @@ def task_relative(project, task):
     return f"OBIA/projects/{slug(project)}/tasks/{slug(task)}.md"
 
 
+def load_payload(raw):
+    """Reject duplicate JSON keys before a section mapping can discard content."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                fail("Duplicate JSON property: " + key)
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=unique)
+
+
 def validate_payload(data, root):
     if not isinstance(data, dict):
         fail("Checkpoint must be a JSON object.")
@@ -169,8 +184,8 @@ def validate_payload(data, root):
              "next_actions", "artifacts", "links", "corrections"}
     if required - data.keys():
         fail("Missing fields: " + ", ".join(sorted(required - data.keys())))
-    if data.keys() - required - lists:
-        fail("Unknown fields: " + ", ".join(sorted(data.keys() - required - lists)))
+    if data.keys() - required - lists - {"sections"}:
+        fail("Unknown fields: " + ", ".join(sorted(data.keys() - required - lists - {"sections"})))
     slug(data["project"])
     slug(data["id"])
     line(data["title"], "title", 160)
@@ -224,6 +239,34 @@ def validate_payload(data, root):
                     fail(f"Related note does not exist: {target}")
                 if target == task_relative(data["project"], data["id"]):
                     fail("A task cannot relate to itself.")
+    custom = data.get("sections", {})
+    if not isinstance(custom, dict):
+        fail("sections must be a mapping of custom headings to Markdown bodies.")
+    names = set()
+    for title, value in custom.items():
+        line(title, "section title", 160)
+        if title != title.strip() or list(sections("## " + title + "\n")) != [title]:
+            fail("Section titles must be exact Markdown heading names.")
+        if title.casefold() in CREATION_RESERVED_SECTIONS or title.casefold() in names:
+            fail("Custom section conflicts with a reserved or duplicate heading: " + title)
+        names.add(title.casefold())
+        if not isinstance(value, str) or not value.strip() or sections(value):
+            fail("Custom section bodies must be nonempty Markdown without level-two headings outside fences.")
+        rows = list(unfenced_rows(value, require_closed=True))
+        if cited_source_ids(value) - ids:
+            fail("Custom section references missing source IDs.")
+        for _, row in rows:
+            targets = re.findall(r"\[\[([^\]]*)\]\]", row)
+            if "[[" in re.sub(r"\[\[[^\]]*\]\]", "", row):
+                fail("Malformed related link in custom section.")
+            for target in targets:
+                if not target or any(c in target for c in "#|^:[]"):
+                    fail("Custom section links must be plain vault-relative note paths.")
+                relative = target if target.endswith(".md") else target + ".md"
+                if relative == task_relative(data["project"], data["id"]):
+                    fail("A task cannot relate to itself.")
+                if not safe_path(root, relative).is_file():
+                    fail("Related note does not exist: " + target)
     if SENSITIVE.search(json.dumps(data, ensure_ascii=False)):
         fail("Possible credential detected. Remove secrets before saving; screening is not exhaustive.")
     return data
@@ -260,6 +303,8 @@ def render(data, updated):
             else:
                 reason = f" Rationale: {item['reason']}" if key == "decisions" else ""
                 out.append(f"- {item['text']}{reason} {cite(item)}")
+    for title, body in data.get("sections", {}).items():
+        out += ["", f"## {title}", "", body.strip("\n")]
     out += ["", "## Sources", ""]
     for s in data["sources"]:
         out.append(f"- **{s['id']}** ({s['kind']}; observed {s['observed_at']}): {s['ref']}")
@@ -328,7 +373,7 @@ def metadata(text):
     return canonical
 
 
-def unfenced_rows(content):
+def unfenced_rows(content, require_closed=False):
     """Yield offsets and lines outside Markdown fences, without altering text."""
     offset, fence = 0, None
     for row in content.splitlines(keepends=True):
@@ -341,6 +386,8 @@ def unfenced_rows(content):
         else:
             yield offset, row
         offset += len(row)
+    if require_closed and fence:
+        fail("Custom section has an unclosed Markdown fence.")
 
 
 def sections(content):
@@ -900,8 +947,8 @@ def main(argv=None):
                 raw = sys.stdin.read(MAX_BYTES + 1) if args.input == "-" else read_text(Path(args.input))
                 if len(raw.encode("utf-8")) > MAX_BYTES:
                     fail("Input is too large.")
-                result = (save(root, json.loads(raw), args.expect_sha, args.replace) if args.command == "save"
-                          else patch(root, args.project, args.task, json.loads(raw), args.expect_sha))
+                result = (save(root, load_payload(raw), args.expect_sha, args.replace) if args.command == "save"
+                          else patch(root, args.project, args.task, load_payload(raw), args.expect_sha))
             elif args.command == "read":
                 result = read_note(root, args.project, args.task, args.section, args.source,
                                    args.expect_sha, args.if_changed)

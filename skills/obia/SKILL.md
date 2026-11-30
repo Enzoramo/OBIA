@@ -84,6 +84,14 @@ Put unverified claims and their needed checks in the resume/next actions or use
 Retain important constraints, accepted corrections and useful failure conditions.
 No credentials, hidden reasoning or unnecessary personal data.
 
+For a new note needing task-specific detail, include optional `sections` in the
+same creation payload: `"sections": {"Renderer accounting": "Ledger costs. [S1]"}`.
+Each key is a custom heading and each value its complete
+Markdown body. Standard headings such as Resume, Constraints and Sources stay
+in the structured fields. All content is validated before one note persistence;
+do not create an incomplete note and immediately patch in these sections.
+Storage/index verification and turn acknowledgement remain distinct operations.
+
 For an existing note, reuse the SHA and content already recovered in this context:
 
 ```sh

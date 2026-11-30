@@ -53,8 +53,8 @@ payloads outside public repositories and remove them according to user policy.
 ## Fields
 
 Required: `project`, `id`, `title`, `status`, `summary`, `objective`, `sources`.
-All other fields are optional lists. Unknown fields are refused to catch typos.
-Strings are single-line text. Keep claims concise and put long evidence in its
+Other fields are optional lists, except `sections`, an optional mapping. Unknown
+fields are refused to catch typos. Strings outside section bodies are single-line text. Keep claims concise and put long evidence in its
 source artifact. The overall payload/note limit is 128 KiB.
 
 | Field | Shape / meaning |
@@ -71,6 +71,23 @@ source artifact. The overall payload/note limit is 128 KiB.
 | `open_questions`, `next_actions` | Lists of strings. Next actions do not imply authorization. |
 | `artifacts` | List of `{path, description, sources: ["S1"]}`. State the relevant revision/verification in the description or evidence locator. |
 | `links` | List of `{target, relation}`. Target is an existing vault-relative `.md` file. |
+| `sections` | Mapping of custom heading names to complete Markdown bodies, included in the initial write. |
+
+Custom section headings are nonempty exact names, at most 160 characters.
+Names are unique ignoring case and cannot use the generated headings Resume,
+Constraints, Facts, Decisions, Hypotheses, Artifacts, Corrections, Related notes
+or Sources. Use their structured fields instead. Bodies are nonempty multiline
+Markdown without level-two headings outside balanced code fences. Citations must
+refer to the creation payload's sources. Wikilinks outside fences must be plain
+vault-relative paths to existing notes, with optional `.md`, without aliases,
+anchors, traversal or self-links. Ordinary Markdown/web links remain text; the
+helper does not fetch or verify their targets.
+
+Custom sections render before Sources in input order. They share the normal
+128 KiB note limit, secret screening and verified storage receipt. Invalid data
+creates no partial note. Existing-note replacement still requires its SHA and
+explicit `--replace`; partial updates remain the preferred way to preserve
+human edits.
 
 Source kinds: `user`, `file`, `url`, `tool`, `memory`. Use `ref` for a useful
 locator: message identifier if available, project-relative file and commit,

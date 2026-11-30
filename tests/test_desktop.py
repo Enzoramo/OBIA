@@ -87,6 +87,19 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(known['memory'], {'status': 'unchanged', 'path': saved['path'], 'sha256': saved['sha256']})
         self.assertIsNone(self.state()['checkpoint_turn'])
 
+    def test_complete_creation_ack_covers_all_sections_with_one_persist(self):
+        data = self.value()
+        data['sections'] = {'Renderer accounting': 'Use ledger costs. [S1]',
+                            'Deferred diagnostics': 'Still deferred. [S1]'}
+        with patch.object(obia, 'persist', wraps=obia.persist) as persist:
+            result = self.save(data)
+        self.assertEqual(persist.call_count, 1)
+        self.assertEqual(result['checkpoint']['sha256'], result['ack']['sha256'])
+        self.assertEqual(result['checkpoint']['sha256'], self.note()['sha256'])
+        self.assertIn('## Renderer accounting', self.note()['content'])
+        self.assertIn('## Deferred diagnostics', self.note()['content'])
+        self.assertFalse((self.vault / 'OBIA/.history').exists())
+
     def test_creation_has_distinct_storage_and_observed_turn_receipts(self):
         registry = self.config.read_bytes()
         result = self.save()

@@ -39,7 +39,11 @@ python3 scripts/desktop.py --config-dir CONFIG checkpoint \
 For a new note, stdin is the ordinary OBIA creation payload. `project` and `id`
 can be omitted because the explicit binding supplies them; supplied values must
 match. Title defaults to the task slug with spaces. Required source attribution,
-status, summary and objective follow the normal skill format.
+status, summary and objective follow the normal skill format. Include optional
+`sections` for custom Markdown bodies in that same creation payload. The helper
+validates the complete note before its single persistence call, then acknowledges
+the final SHA. There is no intermediate initial note or save-then-patch sequence.
+This does not make storage, index maintenance and session ack one transaction.
 
 For an existing note, add `--expect-sha READ_SHA` and supply a normal partial
 patch (`properties`, `sections`, `append`). Reconcile every affected current-state
