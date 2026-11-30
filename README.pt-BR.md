@@ -21,6 +21,7 @@ não precisa estar aberto para a gravação funcionar.
 - Busca por palavras e recuperação adaptativa: núcleo integral e detalhes sob demanda.
 - Recuperação opcional por foco: seções completas pertinentes à tarefa, núcleo de restrições e incertezas preservado, fontes e SHA do mesmo snapshot.
 - Leitura seletiva, fontes citadas na mesma chamada e reutilização explícita de contexto pelo SHA.
+- Criação completa do checkpoint inicial, com seções específicas e fontes em uma persistência da nota.
 - Confirmação de leitura após gravar, evitando chamadas rotineiras separadas de leitura/verificação.
 - [Fluxo síncrono no app Codex](skills/obia/references/desktop.md): recuperação/vínculo e gravação/ack reunidos pela ferramenta de terminal existente, sem mudar configuração ou confiança dos hooks.
 - [Adaptador opcional de handoff estruturado](skills/obia/references/handoff.md) para hosts que injetam memória e gravam a saída estruturada do modelo.
@@ -30,6 +31,8 @@ não precisa estar aberto para a gravação funcionar.
 - Hooks opcionais para recuperar contexto salvo e solicitar checkpoints.
 - Python 3.10+ e ruamel.yaml, sem APIs pagas ou plugins de Obsidian.
 - Formato Agent Skills e instruções de instalação para Codex e Claude Code.
+
+O [novo ensaio do protocolo v2](docs/complete-checkpoint-v2-evaluation.md) passou nos 29 critérios nos três caminhos. A criação completa reduziu as gravações iniciais de duas para uma, mas consumiu 6,53% mais tokens que o baseline e 3,64% mais que o modo focado anterior, incluindo checkpoints.
 
 **Economia geral de tokens e redução de alucinações não estão demonstradas.**
 Veja a [análise de trabalho e tokens](docs/economia-trabalho-tokens.md) para

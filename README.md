@@ -26,6 +26,7 @@ flowchart LR
 - Lexical search and adaptive recall: whole essential sections, details on demand.
 - Optional task-focused recall: select complete sections for the current need, retain core constraints and uncertainty, and bundle cited sources with the snapshot SHA.
 - Snapshot-safe section/source reads, optional cited-source bundling and explicit SHA-based context reuse.
+- Complete initial checkpoints with custom sections and sources in one note persistence operation.
 - Checkpoint readback receipts that avoid separate routine read/check calls.
 - A [synchronous Codex desktop workflow](skills/obia/references/desktop.md) that bundles recovery/binding and save/ack through the existing shell tool, without changing hook configuration or trust.
 - An [opt-in structured handoff adapter](skills/obia/references/handoff.md) for hosts that inject memory and persist structured model output.
@@ -35,6 +36,8 @@ flowchart LR
 - Optional lifecycle hooks for saved-context recovery and checkpoint reminders.
 - Local operation with Python 3.10+ and ruamel.yaml. No API key or Obsidian plugin.
 - Skill instructions for recovery after context resets and handoffs between agents.
+
+The [fresh protocol v2 trial](docs/complete-checkpoint-v2-evaluation.md) passed 29/29 quality checks in all three arms. Complete creation reduced initial note writes from two to one, but used 6.53% more inclusive tokens than baseline and 3.64% more than the previous focused mode.
 
 OBIA is designed to reduce repeated context loading and make claims easier to
 check. **General token savings and reduced hallucination rates are not established.**

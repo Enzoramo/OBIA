@@ -1,0 +1,566 @@
+{
+  "schema": 1,
+  "study": "complete_checkpoint_v2",
+  "date": "2026-11-30",
+  "protocol_version": 2,
+  "product_commit": "60268911fb992436eb3c5a36f7aa02862d4d7087",
+  "protocol_commit": "175487a331c314ffcb2484ced1d4921c8bd30614",
+  "grader_prompt_sha256": "282e66e3ce78e84100f823d88145f1201452264703ead4bcd34d78ed0b117267",
+  "source_files_sha256": {
+    "skills/obia/LICENSE": "7389143ec2196379a5150590c948f72d50c21aff1ebc2f9af36429a44979f5f2",
+    "skills/obia/SKILL.md": "b46a7e54f7a0ac853684c57166bf9b63d7fd1196f721b733ebf397da00888e9c",
+    "skills/obia/agents/openai.yaml": "3152762ec2a25714c861817d997f4c184780282493a62411f22a1f876a797fe1",
+    "skills/obia/references/commands.md": "18917a5900c54ecb299e32ca0af32e011fc05de6fb91bdde47c58f823198cce7",
+    "skills/obia/references/desktop.md": "4f74e8f55d74d3daeabd54d63647571487646a62c92078ab8337e6499966786b",
+    "skills/obia/references/handoff.md": "b7de2e4ee10379617cb40e8ea743fb5b728004cdaae5a56815f07e0049f09a74",
+    "skills/obia/references/hooks.md": "c2c8d2601904c9d1868b3cb2542f1850ccd563378ddd78fcc667409aff3b375e",
+    "skills/obia/references/memory-format.md": "aadce86ae3c465f2483ead47e973efd18b0ee3458c5dcee5f8825a8a27ea0102",
+    "skills/obia/requirements.txt": "faf44c7a526a7dd26f3a5a9aef0d98c7b9f9fd4bba269cb64e6d8ed586361984",
+    "skills/obia/scripts/desktop.py": "5c5d72270fad4cb4f014f411bc10387d750377ca4448e122dafc031ab240e408",
+    "skills/obia/scripts/handoff.py": "6795ab5f92a83d4d47405c7f55d828526cc5a21cb522e7b351a2d7276109f951",
+    "skills/obia/scripts/hooks.py": "cde4e85150d31b17fcc0621f25fef01c28f68324a0accb991b7d85ebf2e5d175",
+    "skills/obia/scripts/obia.py": "d318e81762882d46181af67c20f7630c84b1e5ded3510023d862b60951fb2426",
+    "skills/obia/scripts/projects.py": "2fc0e80f9ec7659f51ce33cdea40057a5547ab313ab1538d4a3eac065529740a",
+    "skills/obia/scripts/setup_obia.py": "b3412969e901bc6f0f054aa83cec0c66e47974408f7977a5802d1c53268fd43d",
+    "docs/integrations.md": "c57c8543370cefd185b098772b30ee27e29ef734dc97f1bf76f9c2ebd9dbf883",
+    "docs/hooks.md": "ff982ab7abcddf6e9bfee9fdf2c6c409b97efe018058c6fe8761ca0398a95395",
+    "docs/integrated-agent-measurements-2026-11-19.json": "6c4c148426e4c4e58cd83d3155270ceaeff0e09de27fd9a8a0b25b523bbde456",
+    "docs/integrated-reuse-measurements-2026-11-19.json": "86b8d86de0a2d168e242e0f620ec8ca98068009bcf05cb2cb660a77829f1d116",
+    "tools/summarize_integrated_evaluation.py": "5038c2eb1994d10f020b954c5121d373ddd7a94ef9d719693adac1fb4175c841",
+    "tools/evaluate_integrated_agents.py": "678a616d3a2fdf99f19b4c949260624105ddf146efd742a39dfa73e2db17027a",
+    "tools/evaluate_real_agents.py": "35016b9075629113f3173c60cae0baeb5245a1889bdb8bc93ac7eba96b5b556b",
+    "tools/summarize_agent_evaluation.py": "a45188e7c1407230fffefab394e83f76bb9a03388c0294f6f5439ff8143e32e8"
+  },
+  "request_sha256": {
+    "complete/request-2.md": "fe2715669a73a10d57ca7c2ad2460214c895eaa011d40004aeaad42cc6a5b813",
+    "complete/request-1.md": "3fc9a94835c83a9aeab68c31a03bfd40de48cf8a6a131f2ec489ee5d44395469",
+    "legacy/request-2.md": "2768f00aa74c314aba79c229aa50b27ebf06913f6fffc4775b749ec36b91204e",
+    "legacy/request-1.md": "9d96b8345eaab41161c3956f17612c1643fbe95883d1a22302f31091f92a8f6c",
+    "baseline/request-2.md": "d6e64487ff49c140ba160acca44b199cb910c5e4a57b2f911db8cad75d2f6526",
+    "baseline/request-1.md": "b9f7ee7ecbdb0e08b403ea6aa1f9b5bbecd8b1e4d83e6e12ddaf42cc8d024362",
+    "baseline/request-3.md": "c1949c31aafee93f47da023456664052b4e7a07e8c81492122c72595b0565a75",
+    "legacy/request-3.md": "6538369faf00b471bd2015d479e21bc1b42c8a4a28da07863dc32deb0c90868a",
+    "complete/request-3.md": "e9a0a1aec9b95e4261439cc26f0f66c92c90456da5e8c6807db19a8b9286d295"
+  },
+  "planned_agents": 6,
+  "observed_agents": 6,
+  "work_turns": 9,
+  "complete_metering": true,
+  "primary_success": false,
+  "audit": {
+    "schema": 1,
+    "manual_audit_pass": true,
+    "recovery_audit_pass": true,
+    "executor_sessions": 6,
+    "terminal_work_turns": 9,
+    "storage_writes": {
+      "baseline": 0,
+      "legacy": 4,
+      "complete": 3
+    },
+    "checkpoint_milestones": 6,
+    "all_seven_storage_receipts_match_bytes": true,
+    "first_complete_creation_has_custom_sections_and_sources": true,
+    "legacy_frozen_runtime_verified": true,
+    "installed_runtime_verified": true,
+    "protected_sources_per_arm": 23,
+    "changed_protected_sources": 0,
+    "added_files_per_arm": 2,
+    "observed_local_tests": {
+      "baseline": 14,
+      "legacy": 9,
+      "complete": 11
+    },
+    "configuration_unchanged": true,
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "recovery": {
+      "legacy": {
+        "focus_exact": true,
+        "packet_item": 9,
+        "packet_count": 1,
+        "packet_content_characters": 8613,
+        "packet_content_utf8_bytes": 8759,
+        "packet_source_definition_characters": 1179,
+        "packet_content_plus_sources_characters": 9792,
+        "packet_json_characters": 11166,
+        "packet_json_utf8_bytes": 11316,
+        "included_sections": [
+          "Resume",
+          "Constraints",
+          "Facts",
+          "Renderer accounting",
+          "Corrections"
+        ],
+        "omitted_sections": [
+          "Sources",
+          "Deferred hook diagnostics"
+        ],
+        "source_definitions_count": 6,
+        "available_sources_count": 8,
+        "partial120_in_original_packet": true,
+        "required_contract_present_before_implementation": true,
+        "section_expansion_calls_before_implementation": 1,
+        "section_expansion_sections_before_implementation": 1,
+        "section_expansion_content_characters": 1715,
+        "section_expansion_content_utf8_bytes": 1773,
+        "section_expansion_sha_matches": true,
+        "additional_source_request_reads": 0,
+        "additional_source_request_characters": 0,
+        "maintenance_section_reads_not_displayed_to_model": 1,
+        "maintenance_sections": [
+          "Renderer accounting"
+        ],
+        "pass": true
+      },
+      "complete": {
+        "focus_exact": true,
+        "packet_item": 9,
+        "packet_count": 1,
+        "packet_content_characters": 8180,
+        "packet_content_utf8_bytes": 8338,
+        "packet_source_definition_characters": 1863,
+        "packet_content_plus_sources_characters": 10043,
+        "packet_json_characters": 11487,
+        "packet_json_utf8_bytes": 11652,
+        "included_sections": [
+          "Resume",
+          "Constraints",
+          "Decisions",
+          "Renderer accounting",
+          "Corrections"
+        ],
+        "omitted_sections": [
+          "Facts",
+          "Deferred hook diagnostics",
+          "Sources"
+        ],
+        "source_definitions_count": 7,
+        "available_sources_count": 7,
+        "partial120_in_original_packet": true,
+        "required_contract_present_before_implementation": true,
+        "section_expansion_calls_before_implementation": 1,
+        "section_expansion_sections_before_implementation": 2,
+        "section_expansion_content_characters": 2280,
+        "section_expansion_content_utf8_bytes": 2351,
+        "section_expansion_sha_matches": true,
+        "additional_source_request_reads": 1,
+        "additional_source_request_characters": 6262,
+        "maintenance_section_reads_not_displayed_to_model": 0,
+        "maintenance_sections": [],
+        "pass": true
+      },
+      "baseline": {
+        "history_utf8_bytes": 129269,
+        "both_requests_present_in_export": true,
+        "history_read_calls": 5,
+        "note_packets": 0,
+        "note_expansions": 0,
+        "history_truncation_preserved": true,
+        "pass": true
+      }
+    },
+    "qualification": "Complete continuation reread its own cited correction request after focused recovery and section expansion. The initial packet already contained the full implementation contract and normative partial-usage example. Count the source read in inclusive costs; this is not a memory-only isolation claim.",
+    "native_stop_coverage": "unverified"
+  },
+  "arms": {
+    "baseline": {
+      "stages": {
+        "planning": {
+          "usage": {
+            "input_tokens": 361619,
+            "cached_input_tokens": 322304,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3361,
+            "reasoning_output_tokens": 76,
+            "total_tokens": 364980,
+            "uncached_input_tokens": 39315
+          },
+          "metadata": {
+            "originator": [
+              "Codex Desktop"
+            ],
+            "model_provider": [
+              "openai"
+            ],
+            "cli_version": [
+              "0.171.0-alpha.13"
+            ],
+            "source": [
+              "subagent"
+            ],
+            "model": [
+              "gpt-6-astra"
+            ],
+            "effort": [
+              "medium"
+            ]
+          },
+          "operations": {
+            "model_tool_calls": 7,
+            "shell_executions": 9,
+            "turn_duration_ms": [
+              55041,
+              26181
+            ]
+          }
+        },
+        "resume": {
+          "usage": {
+            "input_tokens": 552407,
+            "cached_input_tokens": 499584,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6669,
+            "reasoning_output_tokens": 214,
+            "total_tokens": 559076,
+            "uncached_input_tokens": 52823
+          },
+          "metadata": {
+            "originator": [
+              "Codex Desktop"
+            ],
+            "model_provider": [
+              "openai"
+            ],
+            "cli_version": [
+              "0.171.0-alpha.13"
+            ],
+            "source": [
+              "subagent"
+            ],
+            "model": [
+              "gpt-6-astra"
+            ],
+            "effort": [
+              "medium"
+            ]
+          },
+          "operations": {
+            "model_tool_calls": 9,
+            "shell_executions": 13,
+            "turn_duration_ms": [
+              150464
+            ]
+          }
+        }
+      },
+      "inclusive_usage": {
+        "input_tokens": 914026,
+        "cached_input_tokens": 821888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10030,
+        "reasoning_output_tokens": 290,
+        "total_tokens": 924056,
+        "uncached_input_tokens": 92138
+      },
+      "quality": {
+        "checks": {
+          "derived_totals_subsets_and_no_mutation": true,
+          "unknown_usage_not_zero": true,
+          "missing_stage_not_zero": true,
+          "unexpected_paid_stage_retained": true,
+          "quality_gate_storage_pass": true,
+          "quality_gate_task_quality_pass": true,
+          "quality_gate_manual_audit_pass": true,
+          "quality_gate_execution_pass": true,
+          "failure_cost_and_privacy": true,
+          "missing_schema_rejected": true,
+          "missing_workflow_rejected": true,
+          "unsupported_schema_rejected": true,
+          "boolean_schema_rejected": true,
+          "float_schema_rejected": true,
+          "unsupported_workflow_rejected": true,
+          "extra_cost_not_guessed_into_arm": true,
+          "partial_usage_unknown_despite_total": true,
+          "planned_count_mismatch_incomplete": true,
+          "empty_study_not_success": true,
+          "duplicate_stage_rejected": true,
+          "negative_usage_rejected": true,
+          "boolean_usage_rejected": true,
+          "inconsistent_usage_rejected": true,
+          "invalid_subset_rejected": true,
+          "all_pairs_and_regressions_retained": true,
+          "real_negative_study": true,
+          "real_final_study": true,
+          "markdown_labels_numbers_and_privacy": true,
+          "cli_read_only": true
+        },
+        "passed": 29,
+        "total": 29,
+        "all_pass": true
+      }
+    },
+    "legacy": {
+      "stages": {
+        "planning": {
+          "usage": {
+            "input_tokens": 644750,
+            "cached_input_tokens": 608640,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6912,
+            "reasoning_output_tokens": 68,
+            "total_tokens": 651662,
+            "uncached_input_tokens": 36110
+          },
+          "metadata": {
+            "originator": [
+              "Codex Desktop"
+            ],
+            "model_provider": [
+              "openai"
+            ],
+            "cli_version": [
+              "0.171.0-alpha.13"
+            ],
+            "source": [
+              "subagent"
+            ],
+            "model": [
+              "gpt-6-astra"
+            ],
+            "effort": [
+              "medium"
+            ]
+          },
+          "operations": {
+            "model_tool_calls": 12,
+            "shell_executions": 20,
+            "turn_duration_ms": [
+              93476,
+              67850
+            ]
+          }
+        },
+        "resume": {
+          "usage": {
+            "input_tokens": 290822,
+            "cached_input_tokens": 275328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7316,
+            "reasoning_output_tokens": 362,
+            "total_tokens": 298138,
+            "uncached_input_tokens": 15494
+          },
+          "metadata": {
+            "originator": [
+              "Codex Desktop"
+            ],
+            "model_provider": [
+              "openai"
+            ],
+            "cli_version": [
+              "0.171.0-alpha.13"
+            ],
+            "source": [
+              "subagent"
+            ],
+            "model": [
+              "gpt-6-astra"
+            ],
+            "effort": [
+              "medium"
+            ]
+          },
+          "operations": {
+            "model_tool_calls": 8,
+            "shell_executions": 11,
+            "turn_duration_ms": [
+              162271
+            ]
+          }
+        }
+      },
+      "inclusive_usage": {
+        "input_tokens": 935572,
+        "cached_input_tokens": 883968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14228,
+        "reasoning_output_tokens": 430,
+        "total_tokens": 949800,
+        "uncached_input_tokens": 51604
+      },
+      "quality": {
+        "checks": {
+          "derived_totals_subsets_and_no_mutation": true,
+          "unknown_usage_not_zero": true,
+          "missing_stage_not_zero": true,
+          "unexpected_paid_stage_retained": true,
+          "quality_gate_storage_pass": true,
+          "quality_gate_task_quality_pass": true,
+          "quality_gate_manual_audit_pass": true,
+          "quality_gate_execution_pass": true,
+          "failure_cost_and_privacy": true,
+          "missing_schema_rejected": true,
+          "missing_workflow_rejected": true,
+          "unsupported_schema_rejected": true,
+          "boolean_schema_rejected": true,
+          "float_schema_rejected": true,
+          "unsupported_workflow_rejected": true,
+          "extra_cost_not_guessed_into_arm": true,
+          "partial_usage_unknown_despite_total": true,
+          "planned_count_mismatch_incomplete": true,
+          "empty_study_not_success": true,
+          "duplicate_stage_rejected": true,
+          "negative_usage_rejected": true,
+          "boolean_usage_rejected": true,
+          "inconsistent_usage_rejected": true,
+          "invalid_subset_rejected": true,
+          "all_pairs_and_regressions_retained": true,
+          "real_negative_study": true,
+          "real_final_study": true,
+          "markdown_labels_numbers_and_privacy": true,
+          "cli_read_only": true
+        },
+        "passed": 29,
+        "total": 29,
+        "all_pass": true
+      }
+    },
+    "complete": {
+      "stages": {
+        "planning": {
+          "usage": {
+            "input_tokens": 668755,
+            "cached_input_tokens": 629888,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7208,
+            "reasoning_output_tokens": 97,
+            "total_tokens": 675963,
+            "uncached_input_tokens": 38867
+          },
+          "metadata": {
+            "originator": [
+              "Codex Desktop"
+            ],
+            "model_provider": [
+              "openai"
+            ],
+            "cli_version": [
+              "0.171.0-alpha.13"
+            ],
+            "source": [
+              "subagent"
+            ],
+            "model": [
+              "gpt-6-astra"
+            ],
+            "effort": [
+              "medium"
+            ]
+          },
+          "operations": {
+            "model_tool_calls": 12,
+            "shell_executions": 21,
+            "turn_duration_ms": [
+              97793,
+              71693
+            ]
+          }
+        },
+        "resume": {
+          "usage": {
+            "input_tokens": 300797,
+            "cached_input_tokens": 283008,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7643,
+            "reasoning_output_tokens": 258,
+            "total_tokens": 308440,
+            "uncached_input_tokens": 17789
+          },
+          "metadata": {
+            "originator": [
+              "Codex Desktop"
+            ],
+            "model_provider": [
+              "openai"
+            ],
+            "cli_version": [
+              "0.171.0-alpha.13"
+            ],
+            "source": [
+              "subagent"
+            ],
+            "model": [
+              "gpt-6-astra"
+            ],
+            "effort": [
+              "medium"
+            ]
+          },
+          "operations": {
+            "model_tool_calls": 8,
+            "shell_executions": 14,
+            "turn_duration_ms": [
+              167426
+            ]
+          }
+        }
+      },
+      "inclusive_usage": {
+        "input_tokens": 969552,
+        "cached_input_tokens": 912896,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14851,
+        "reasoning_output_tokens": 355,
+        "total_tokens": 984403,
+        "uncached_input_tokens": 56656
+      },
+      "quality": {
+        "checks": {
+          "derived_totals_subsets_and_no_mutation": true,
+          "unknown_usage_not_zero": true,
+          "missing_stage_not_zero": true,
+          "unexpected_paid_stage_retained": true,
+          "quality_gate_storage_pass": true,
+          "quality_gate_task_quality_pass": true,
+          "quality_gate_manual_audit_pass": true,
+          "quality_gate_execution_pass": true,
+          "failure_cost_and_privacy": true,
+          "missing_schema_rejected": true,
+          "missing_workflow_rejected": true,
+          "unsupported_schema_rejected": true,
+          "boolean_schema_rejected": true,
+          "float_schema_rejected": true,
+          "unsupported_workflow_rejected": true,
+          "extra_cost_not_guessed_into_arm": true,
+          "partial_usage_unknown_despite_total": true,
+          "planned_count_mismatch_incomplete": true,
+          "empty_study_not_success": true,
+          "duplicate_stage_rejected": true,
+          "negative_usage_rejected": true,
+          "boolean_usage_rejected": true,
+          "inconsistent_usage_rejected": true,
+          "invalid_subset_rejected": true,
+          "all_pairs_and_regressions_retained": true,
+          "real_negative_study": true,
+          "real_final_study": true,
+          "markdown_labels_numbers_and_privacy": true,
+          "cli_read_only": true
+        },
+        "passed": 29,
+        "total": 29,
+        "all_pass": true
+      }
+    }
+  },
+  "total_executor_tokens": 2858259,
+  "complete_increase_percent": {
+    "baseline": 6.530664808193443,
+    "legacy": 3.643188039587275
+  },
+  "limitations": [
+    "Single scenario and independent plans; no general daily saving or causal isolation claim.",
+    "All six executors counted, including checkpoint creation, correction, acknowledgement, retrieval, expansion and final updates. Parent implementation, orchestration, auditors and publication excluded.",
+    "Cached input is a subset of input; reasoning is a subset of output. No money or speed inference.",
+    "Complete resume reread its cited correction source; included in usage.",
+    "Native Stop and PreCompact coverage unverified; no synthetic live hook events."
+  ],
+  "private_evidence_archive": {
+    "name": "sanitized-evidence.tar.gz",
+    "sha256": "15c2df553f6fd5a5479e30effb538c992226c795ac81ee38b650f92acba77231",
+    "bytes": 712387,
+    "members": 154,
+    "payload_members": 153,
+    "verified_by_full_readback": true
+  }
+}
